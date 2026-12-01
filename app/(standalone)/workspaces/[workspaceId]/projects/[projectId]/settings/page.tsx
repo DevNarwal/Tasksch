@@ -1,25 +1,17 @@
-import { getProjectUpdate } from "@/app/(dashboard)/workspaces/[workspaceId]/projects/queries";
-import { EditProjecteForm } from "@/features/projects/components/edit-project-form";
-interface ProjectIdSettingPageProps{
+import { redirect } from "next/navigation";
+import { ProjectIdSettingsClient } from "./client";
+import { getUser } from "@/features/auth/queries";
 
-    params:{
-        projectId:string,
-    }
-}
 
-const ProjectIdSettingPage = async({params}:ProjectIdSettingPageProps)=>{
+const ProjectIdSettingPage = async()=>{
 
-    const project = await getProjectUpdate({projectId:params.projectId});
-    const initialValues = {
-        $id: project.$id,
-        name: project.name,
-        imageUrl: project.imageUrl,
-        workspaceId: project.workspaceId,
-    };
+    const user = await getUser();
 
+    if(!user) redirect("/sign-in");
+    
     return( 
     <div >
-        <EditProjecteForm initialValues={initialValues}/>
+        <ProjectIdSettingsClient />
     </div>
     )
 };

@@ -23,7 +23,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useConfirm } from "@/hooks/use-confirm";
 import { useDeleteWorkspace } from "../api/use-delete-workspace";
 
-import { CopyIcon } from "lucide-react"; 
+import { AlertTriangle, CopyIcon, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useResetInviteCode } from "../api/use-reset-invite-code";
@@ -78,11 +78,7 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
 
         deleteWorkspace({
             param:{workspaceId:initialValues.$id}
-        },{
-            onSuccess:()=>{
-               window.location.href="/" ;
-            }
-        })
+        },{})
     }
     const handleResetInviteCode = async() =>{
 
@@ -97,9 +93,7 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
         resetInviteCode({
             param:{workspaceId:initialValues.$id}
         },{
-            onSuccess:()=>{
-               router.refresh();
-            }
+            
         })
     }
     const router= useRouter();
@@ -108,11 +102,7 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
             image: values.imageUrl instanceof File ? values.imageUrl : "",
         };
         mutate({form:finalValues , param:{workspaceId:initialValues.$id , }},{
-            onSuccess:({data})=>{
-                form.reset();
-                router.push(`/workspaces/${data.$id}`)
-                
-            }
+           
         });
     };
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) =>{
@@ -129,12 +119,12 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
         .then(()=> toast.success("Invite code copied to the clipboard"));
     }
     return (
-        <div className="flex flex-col gap-y-4 m-5 "> 
+        <div className="mx-auto w-full max-w-6xl px-2 py-4">
             <DeleteDialog/>
             <ResetDialog/>
-            <div className="flex flex-row">
-            <Card className="w-full h-full border-2 shadow-non  bg-[#f7faff]  border-[#dbe7f5] p-4  ">
-                <CardHeader className="flex flex-row items-center gap-x-4 space-y-0 p-7">
+            <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.85fr)]">
+            <Card className="w-full rounded-2xl border border-[#dedaf3] bg-gradient-to-br from-white via-indigo-50/60 to-violet-50/60 p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+                <CardHeader className="flex flex-row items-center gap-x-4 space-y-0 p-5">
                     <Button size="sm" variant="secondary" onClick={onCancle ? onCancle: ()=> router.push(`/workspaces/${initialValues.$id}`) }>
                         <ArrowLeftIcon  className="size-4 mr-2"/>
                         Back
@@ -146,10 +136,10 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                     
                 </CardHeader>
 
-                <div className="px-7"> 
+                <div className="px-5">
                     <DottedSeprator/>
                 </div>
-                <CardContent className="p-7">
+                <CardContent className="p-5">
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)}>
                             <div className="flex flex-col gap-y-4 ">
@@ -158,12 +148,13 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                                 render={({field})=>(
                                     <FormItem>
                                         <FormLabel>
-                                            Worksapce Name
+                                            Workspace Name
                                         </FormLabel>
                                         <FormControl>
                                             <Input
                                             {...field}
                                             placeholder="Enter Workspace Name"
+                                            className="border-[#d9d5f2] bg-white/90 focus-visible:ring-[#493793]"
                                             />
                                         </FormControl>
                                         <FormMessage/>
@@ -205,8 +196,8 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                                                 </Avatar>
                                             )}
                                             <div className="flex flex-col ">
-                                                <p className="text-sm">Workspace Icon</p>
-                                                <p className="text-sm text-muted-foreground" >JPG , PNG, SVG or JPEG max 1MB  </p>
+                                                <p className="text-sm font-semibold text-slate-800">Workspace Icon</p>
+                                                <p className="text-sm text-[#686f97]">JPG, PNG, SVG, or JPEG (max 1 MB)</p>
                                                 <input
                                                 type="file"
                                                 className="hidden"
@@ -216,10 +207,10 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                                                 onChange={handleImageChange}
                                                 />
 
-                                                <Button className="w-fit mt-2"
+                                                <Button className="mt-2 w-fit rounded-lg border-[#d9d5f2] text-[#493793] hover:bg-violet-50 hover:text-[#493793]"
                                                 type="button"
                                                 disabled={isPending}
-                                                variant= "tertiary"
+                                                variant="outline"
                                                 size="sm"
                                                 onClick={()=>inputRef.current?.click()}
                                                 >
@@ -250,7 +241,7 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                                 type="submit"
                                 size="lg"
                                 disabled={isPending}
-                                
+                                className="rounded-lg bg-[#493793] text-white hover:bg-[#493793]/90"
                                 >
                                     Save Changes
                                 </Button>
@@ -260,19 +251,18 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                 </CardContent>
 
             </Card>
-            <DottedSeprator/>
-            <div   >
-            <Card className="  bg-[#f7faff] border-2 border-[#daeaff] p-4 ">
-                <CardContent className="p-7 ">
+            <div className="flex flex-col gap-4">
+            <Card className="rounded-2xl border border-[#dedaf3] bg-gradient-to-br from-white via-indigo-50/60 to-violet-50/60 p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+                <CardContent className="p-5">
                     <div className="flex flex-col ">
                         <h3 className="font-bold" > Invite Members</h3>
-                        <p className="text-sm text-muted-foreground">Use the invite link to add members to your workspace</p>
+                        <p className="text-sm text-[#686f97]">Use the invite link to add members to your workspace</p>
                         <div className="mt-4">
                             <div className="flex items-center gap-x-2 ">
-                                <Input disabled value={fullinvitecode} />
+                                <Input disabled value={fullinvitecode} className="border-[#d9d5f2] bg-white/90 text-slate-600"/>
                                 <Button onClick={handleCopyInviteLink}
-                                        variant="secondary"
-                                        className="size-12">
+                                        variant="outline"
+                                        className="size-12 rounded-lg border-[#d9d5f2] text-[#493793] hover:bg-violet-50 hover:text-[#493793]">
                                     <CopyIcon/>
 
                                 </Button>
@@ -291,17 +281,21 @@ export const EditWorkspaceForm = ({onCancle , initialValues}:EditWorkspacesFormP
                 </CardContent>
             </Card>
          
-            <Card className=" w-full sm:w-full md:w-[500px] bg-[#f7faff] border-2 border-[#daeaff] p-4 ">
-                <CardContent className="p-7">
+            <Card className="rounded-2xl border border-rose-200 bg-gradient-to-br from-white via-rose-50/70 to-red-50/90 p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-lg hover:shadow-rose-100">
+                <CardContent className="p-5">
                     <div className="flex flex-col ">
-                        <h3 className="font-bold" >Danger Zone</h3>
-                        <p className="text-sm text-muted-foreground">Deleting a workspace is irreversible and we will remove all associated data</p>
-                        <Button className="mt-6 w-fit  ml-auto" size="sm"variant="destructive" type="button" disabled={isPending || isDeletingWorkspace} 
+                        <div className="flex items-center gap-2">
+                            <span className="flex size-8 items-center justify-center rounded-lg bg-rose-100 text-rose-700">
+                                <AlertTriangle className="size-4"/>
+                            </span>
+                            <h3 className="font-bold text-rose-800">Danger Zone</h3>
+                        </div>
+                        <p className="mt-2 text-sm text-[#686f97]">Deleting a workspace is irreversible and we will remove all associated data</p>
+                        <Button className="mt-5 ml-auto w-fit rounded-lg from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700" size="sm" variant="destructive" type="button" disabled={isPending || isDeletingWorkspace}
                         onClick={handleDelete}
                         >
-
+                            <Trash2 className="mr-2 size-4"/>
                             Delete Workspace
-
                         </Button>
                     </div>
 

@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { loginSchema , registerSchema } from "../schemas";
 import { zValidator } from "@hono/zod-validator";
 import { createAdminClient } from "@/lib/appwrite";
-import {ID} from "node-appwrite";
+import { AppwriteException, ID } from "node-appwrite";
 import {deleteCookie, setCookie} from "hono/cookie"
 import { AUTH_COOKIE } from "../constants"; 
 import { sessionMiddleware } from "@/lib/session-middleware";
@@ -15,17 +15,26 @@ const app = new Hono()
 .post("/login", zValidator("json", loginSchema), async(c) => {
     const {email,password}= c.req.valid("json");
     const {account} = await createAdminClient();
-    const session  = await account.createEmailPasswordSession(email,password);
 
-    setCookie(c, AUTH_COOKIE, session.secret,{
-        path:"/",
-        httpOnly:true,
-        secure:true,
-        sameSite:"strict",
-        maxAge: 60 * 60 * 24 * 30,
-    });
+    try {
+        const session = await account.createEmailPasswordSession(email,password);
 
-    return c.json({success:true});
+        setCookie(c, AUTH_COOKIE, session.secret,{
+            path:"/",
+            httpOnly:true,
+            secure:true,
+            sameSite:"strict",
+            maxAge: 60 * 60 * 24 * 30,
+        });
+
+        return c.json({success:true});
+    } catch (error) {
+        if (error instanceof AppwriteException && error.code === 401) {
+            return c.json({error:"Invalid email or password."},401);
+        }
+
+        throw error;
+    }
 })
 .post("/register" , zValidator("json" , registerSchema) , async(c)=>{
 

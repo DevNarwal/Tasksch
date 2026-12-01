@@ -14,7 +14,7 @@ export const MemberAvtar = ({name,className,fallbackClassName}:MemberAvtarProps)
 
     
     return (
-        <Avatar className={cn("size-5 transition border border-neutral-100 rounded-full" , className)}>
+        <Avatar className={cn("size-5 transition border bg- rounded-full" , className)}>
             <AvatarFallback className={cn("font-medium text-neutral-500 flex items-center justify-center", fallbackClassName)}>
                 {name.charAt(0).toUpperCase()}
             </AvatarFallback>

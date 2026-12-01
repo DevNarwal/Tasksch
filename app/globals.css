@@ -3,7 +3,38 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.dashboard-background {
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(190, 180, 255, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(155, 195, 255, 0.35),
+      transparent 35%
+    ),
+    url("/back-ground.png") center / cover fixed;
+  background-color: #f8f9ff;
+}
+
+.sidebar-background {
+  background:
+    radial-gradient(
+      ellipse at 80% 100%,
+      rgba(91, 48, 180, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(17, 26, 53, 0.82),
+      rgba(21, 29, 57, 0.82)
+    ),
+    url("/sidebar.png") center / cover no-repeat;
 }
 
 @layer utilities {

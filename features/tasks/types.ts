@@ -1,3 +1,8 @@
+import { Models } from "node-appwrite";
+import type { Member } from '@/features/members/types';
+import type { Project } from '@/features/projects/types';
+
+
 export enum TaskStatus {
 
     BACKLOG="BACKLOG",
@@ -7,4 +12,20 @@ export enum TaskStatus {
     DONE = "DONE"
 
 
+};
+
+export type Task = Models.Row & {
+    name:string,
+    status:TaskStatus,
+    assigneId:string,
+    projectId:string,
+    workspaceId:string,
+    position:number,
+    dueDate:string,
+    description?:string
+}
+
+export type PopulatedTask = Task & {
+  project?: Project;
+  assignee?: Member;
 };

@@ -1,13 +1,26 @@
 "use client";
 
 import {RiAddCircleFill} from "react-icons/ri";
-import { useGetProjects } from "@/features/projects/api/use-get-project";
+import { useGetProjects } from "@/features/projects/api/use-get-projects";
 import { useWorkspaceId } from "@/features/workspaces/components/hooks/use-workspace-id";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useCreateProjectModal } from "@/features/projects/hooks/use-create-project-modal";
 import { ProjectAvtar } from "@/features/projects/components/project-avtar";
+
+interface ProjectListItem {
+    $id: string;
+    imageUrl: string;
+    name: string;
+}
+
+interface ProjectLinkProps {
+    workspaceId: string;
+    project: ProjectListItem;
+    pathname: string | null;
+}
+
 export const Projects = ()=>{
     const workspaceId= useWorkspaceId();
     const {open} = useCreateProjectModal();
@@ -17,8 +30,8 @@ export const Projects = ()=>{
 
         <div className="flex flex-col gap-y-2">
                 <div className="flex items-center justify-between">
-                <p className="text-xs uppercase text-neutral-500">Projects</p>
-                <RiAddCircleFill onClick={open} className="size-5 text-neutral-500 cursor-pointer hover:opacity-75 transition"/>
+                <p className="text-xs uppercase text-slate-300">Projects</p>
+                <RiAddCircleFill onClick={open} className="size-5 text-slate-300 cursor-pointer hover:opacity-75 transition"/>
                 </div>
 
                 {data?.rows.map((project)=>{
@@ -29,8 +42,8 @@ export const Projects = ()=>{
                     return (
                         <Link href={href} key={project.$id}>
                             <div 
-                            className={cn("flex items-center gap-2.5 p-2.5 rounded-md hover:opacity-75  transition cursor-pointer text-neutral-500 border-[#c0d4eb] border-2" , isActive && "bg-white shadow-sm hover:opacity-100 text-primary"   )}>
-                            <ProjectAvtar image={project.imageUrl} name={project.name} className="size-5"/>
+                            className={cn("flex items-center gap-2.5 p-2.5 rounded-md border-2 border-white/20 text-slate-200 transition cursor-pointer hover:bg-[#493793]/80 hover:text-white hover:border-none", isActive && "border-none bg-[#493793] text-white shadow-sm hover:bg-[#493793]/80")}>
+                            <ProjectAvtar image={project.imageUrl} name={project.name} className="size-6"/>
                             <span className="truncate">{project.name}  </span>
                             </div>
                         </Link>

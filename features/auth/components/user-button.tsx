@@ -15,13 +15,8 @@ export const UserButton =()=>{
     if(isLoading){
         return (
             <div className='size-10 rounded-full flex items-center justify-center bg-neutral-200 border-neutral-300'>
-
                 <Loader className='size-4 animate-spin text-muted-foreground' />
-
-                
-
             </div>
-
         );
     }
 
@@ -38,41 +33,33 @@ export const UserButton =()=>{
         <DropdownMenu modal={false}>
 
             <DropdownMenuTrigger className='outline-none relative '>
-                <Avatar className='size-10 hover:opacity-75 transition border border-neutral-300 '> 
-                    <AvatarFallback className='bg-white font-medium text-neutral-500 flex items-center justify-center' >
-
+                <Avatar className="size-10 border border-neutral-300 transition hover:opacity-75">
+                    <AvatarFallback className="flex items-center justify-center bg-white font-medium text-neutral-500">
                         {avtarFallback}
-
                     </AvatarFallback>
                 </Avatar>
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent  align='end' side='bottom' className='w-60 bg-white border-2 border-[#dbe7f5] rounded-lg' sideOffset={10} >
-
-                <div className='  flex flex-col items-center justify-center gap-2 px-2.5 py-4'>
-
-                    <Avatar className='size-[52px] border  border-neutral-300 '> 
-                    <AvatarFallback className='bg-white text-xl font-medium text-neutral-500 flex items-center justify-center' >
-
+            <DropdownMenuContent align="end" side="bottom" className="w-64 rounded-2xl border border-[#dedaf3] bg-gradient-to-br from-white via-white to-violet-50/90 p-2 text-slate-800 shadow-xl backdrop-blur-md" sideOffset={10}>
+                <div className="flex items-center gap-3 rounded-xl bg-white/70 px-3 py-3">
+                    <Avatar className="size-[52px] border border-neutral-300">
+                        <AvatarFallback className="flex items-center justify-center bg-white text-xl font-medium text-neutral-500">
                         {avtarFallback}
-
-                    </AvatarFallback>
-                </Avatar>
-                    <div className='flex flex-col items-center justify-center'>
-                        <p className='text-sm font-medium text-neutral-900 '>
-                            {name || "User"}
-                        </p>
-                        <p className='text-xs text-neutral-500'>
-                            {email}
-                        </p>
+                        </AvatarFallback>
+                    </Avatar>
+                    <div className="flex min-w-0 flex-col">
+                        <p className="truncate text-sm font-semibold text-slate-900">{name || "User"}</p>
+                        <p className="truncate text-xs text-[#686f97]">{email}</p>
                     </div>
                 </div>
-                <DottedSeprator className='mb-1'/>
+                <DottedSeprator className="my-2"/>
 
-                <DropdownMenuItem 
-                onClick={()=>logout()}
-                className='h-10 flex items-center justify-center text-amber-700 font-medium cursor-pointer'>
-                     <LogOut className='size-4 mr-2'/>Logout 
+                <DropdownMenuItem
+                    onClick={() => logout()}
+                    className="flex h-10 cursor-pointer items-center justify-start rounded-lg px-3 font-medium text-rose-700 focus:bg-rose-50 focus:text-rose-800"
+                >
+                    <LogOut className="mr-2 size-4"/>
+                    Log out
                 </DropdownMenuItem>
 
             </DropdownMenuContent>

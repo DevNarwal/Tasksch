@@ -15,3 +15,10 @@ export function inviteCode(length:number){
   return result;
   
 }
+
+export function snakeCaseToTitleCase(str:string){
+
+    return str.toLocaleLowerCase()
+          .replace(/_/g," ")
+          .replace(/\b\w/g,(char) => char.toUpperCase())
+};

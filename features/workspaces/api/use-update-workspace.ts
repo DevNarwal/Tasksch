@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query";
 import { InferRequestType, InferResponseType } from "hono";
 import { useQueryClient } from "@tanstack/react-query";
 import { client } from "@/lib/rpc";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 
@@ -14,8 +13,6 @@ type ResponseType = InferResponseType<typeof client.api.workspaces[":workspaceId
 
 export const useUpdateWorkspace = () => {
   const querryClient = useQueryClient();
-  const router = useRouter();
-
   const mutation = useMutation<
     ResponseType,
     Error,
@@ -31,9 +28,10 @@ export const useUpdateWorkspace = () => {
     onSuccess:({data})=>{
       
         toast.success("Workspace Updated");
-        router.refresh();
+        
+        querryClient.setQueryData(["workspace", data.$id], data);
         querryClient.invalidateQueries({queryKey:["workspaces"]});
-        querryClient.invalidateQueries({queryKey:["workspaces" , data.$id]});
+        querryClient.invalidateQueries({queryKey:["workspace" , data.$id]});
     },
     onError:()=>{
       toast.error("Fail to update Workspace");

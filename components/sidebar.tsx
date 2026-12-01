@@ -7,12 +7,12 @@ import {Projects} from "./projects";
 
 export const Sidebar =() =>{
     return (
-        <aside className="h-full w-full bg-[#f7faff] border-r border-[#c0d4eb] p-4">
+        <aside className="sidebar-background h-full w-full border-r border-white/10 p-4 text-slate-100">
 
             <Link href="/">
-                <Image src="/image.png" alt="logo" width={222} height={38}/>
+                <Image src="/logo.png" alt="logo" width={222} height={38}/>
             </Link> 
-            <DottedSeprator className="my-4 bg-neutral-500" />
+            <DottedSeprator className="my-4" />
             <WorkspaceSwitcher/>
             <DottedSeprator className="my-4" />
 

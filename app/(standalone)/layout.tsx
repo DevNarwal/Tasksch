@@ -10,11 +10,11 @@ const StandaloneLayout = ( {children}:StandaloneLayoutProps)=>{
 
     return (
         
-        <main className="bg-gradient-to-r from-white via-[#f9fcff] to-[#f1f7ff]  border-[#dbe7f5]">
+        <main className="min-h-screen border-[#dbe7f5]">
             <div className="max-auto max-w-screen-2xl p-4 ">
                 <nav className="flex justify-between items-center h-full">
                     <Link href="/">
-                        <Image src="/image.png" alt="logo" height={56} width={152} />
+                        <Image src="/logo.png" alt="logo" height={56} width={152} />
                     </Link>
                     <UserButton/>
                 </nav>

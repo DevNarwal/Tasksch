@@ -29,7 +29,7 @@ import { useLogin } from "../api/use-login";
 
 
 export const SigninCard = () => {
-    const {mutate   ,isPending} = useLogin();
+    const {mutate, isPending, error} = useLogin();
 
     const form = useForm<z.infer<typeof loginSchema>>({
         resolver: zodResolver(loginSchema),
@@ -101,6 +101,12 @@ export const SigninCard = () => {
                                 </FormItem>
                             )}
                         />
+
+                        {error && (
+                            <p role="alert" className="text-sm font-medium text-red-600">
+                                {error.message}
+                            </p>
+                        )}
 
                         {/* Login button */}
                         <Button disabled={isPending}

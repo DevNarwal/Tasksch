@@ -24,14 +24,14 @@ export const WorkspaceSwitcher = ()=>{
     return (
         <div className="flex flex-col gap-y-2">
            <div className="flex items-center justify-between">
-            <p className="text-xs uppercase text-neutral-500">Workspace</p>
-            <RiAddCircleFill onClick={open} className="size-5 text-neutral-500 cursor-pointer hover:opacity-75 transition"/>
+            <p className="text-xs uppercase text-slate-300">Workspace</p>
+            <RiAddCircleFill onClick={open} className="size-5 text-slate-300 cursor-pointer hover:opacity-75 transition"/>
            </div>
            <Select onValueChange={onSelect} value={workspaceId}>
-                <SelectTrigger className="w-full bg-white font-medium p-1">
+                <SelectTrigger className="w-full bg-transparent text-white border-white/20 font-medium p-1">
                     <SelectValue placeholder="No workspace Selceted"/>
                 </SelectTrigger>
-                <SelectContent className="bg-white">
+                <SelectContent>
                     {workspaces?.rows.map((workspaces)=>(
                         <SelectItem key={workspaces.$id} value={workspaces.$id}>
                             <div className="flex justify-start items-center gap-3 font-medium">

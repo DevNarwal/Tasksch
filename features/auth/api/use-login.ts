@@ -18,9 +18,18 @@ export const useLogin = () => {
     Error,
     RequestType
   >({
-    mutationFn: async (json) => {//(json) is same as (data) => {const json = data.json; return await client.api.auth.login["$post"](json); }  it is just a shorthand way of writing the function. It is a parameter that is passed to the mutation function when it is called. It is an object that contains the data that is sent to the server. In this case, it is an object that contains the email and password of the user.
+    mutationFn: async (json) => {
       const response = await client.api.auth.login["$post"](json);
-      return await response.json();//this json is use to convert the response to json format and return it to the component that called this function
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          throw new Error("Invalid email or password.");
+        }
+
+        throw new Error(await response.text() || "Unable to sign in. Please try again.");
+      }
+
+      return await response.json();
     },
     onSuccess: () => {
       router.replace("/");

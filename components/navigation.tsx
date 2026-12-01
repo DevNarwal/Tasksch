@@ -41,7 +41,7 @@ const routes = [
 export const Navigation = ()=>{
 
     return (
-        <ul className="Flex flex-col">
+        <ul className="flex flex-col gap-y-1">
 
 
             {routes.map((items)=>{
@@ -52,8 +52,8 @@ export const Navigation = ()=>{
                 const Icon = isActive ?items.activeIcon : items.icon;
                 return (
                     <Link key={items.href} href={fullHref} >
-                        <div className={cn("flex items-center gap-2.5 p-2.5 rounded-md font-medium hover:text-primary transition text-neutral-500" , isActive  && "bg-white shadow-sm  hover:opacity-100  text-primary")}>
-                            <Icon className="size-5 text-neutral-500"/>{items.label}
+                        <div className={cn("group flex items-center gap-2.5 p-2.5 rounded-md font-medium text-slate-200 transition hover:bg-[#493793]/80 hover:text-white" , isActive  && "bg-[#493793] shadow-sm text-white")}>
+                            <Icon className={cn("size-5 text-slate-300 group-hover:text-white", isActive && "text-white")}/>{items.label}
                         </div>
                     </Link>
                 );

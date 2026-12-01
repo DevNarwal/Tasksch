@@ -48,7 +48,7 @@ const app = new Hono()
 
         return c.json({
             data:{
-                ...member,
+                total:members.total,
                 documents:populateMembers,
 
             }

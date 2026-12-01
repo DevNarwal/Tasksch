@@ -24,7 +24,7 @@ export const ProjectAvtar = ({image,name,className}:ProjectAvtarProps)=>{
 
     return (
         <Avatar className={cn("size-10" , className)}>
-            <AvatarFallback className=" text-white bg-[#0f75f1] font-semibold text-lg uppercase   rounded-lg">
+            <AvatarFallback className="text-white bg-[#0f75f1] font-semibold text-sm uppercase rounded-full">
                 {name[0]}
             </AvatarFallback>
         </Avatar>

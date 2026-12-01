@@ -1,18 +1,18 @@
 import {useQuery} from "@tanstack/react-query";
 import {client} from "@/lib/rpc";
 
-interface useGetProjectsProps{
-    workspaceId:string;
+interface useGetProjectProps{
+    projectId:string;
 }
 
-export const useGetProjects =( {workspaceId}:useGetProjectsProps)=>{
+export const useGetProject =( {projectId}:useGetProjectProps)=>{
 
     const querry = useQuery({
 
-        queryKey:["projects",workspaceId],
+        queryKey:["project",projectId],
         queryFn:async ()=>{
-            const response = await client.api.projects.$get({
-                query:{workspaceId}
+            const response = await client.api.projects[":projectId"].$get({
+                param:{projectId}
             });
 
             if(!response.ok){

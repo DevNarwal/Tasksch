@@ -12,7 +12,7 @@ import { useCreateWorkspace } from "../api/use-create-workspace";
 import { useRef } from "react";
 import Image from "next/image";
 import {Avatar , AvatarFallback , AvatarImage} from "@/components/ui/avatar";
-import { ImageIcon } from "lucide-react";
+import { Building2, ImageIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -56,17 +56,20 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
 
     return (
         
-        <Card className="w-full h-full bg-white border-2 border-[#dbe7f5] rounded-lg">
-            <CardHeader className="flex p-7">
-                <CardTitle className="text-xl font-bold">
-                    Create a Workspace 
+        <Card className="h-full max-h-[85vh] w-full overflow-y-auto rounded-2xl border border-[#dedaf3] bg-gradient-to-br from-white via-indigo-50/70 to-violet-50/80 shadow-xl">
+            <CardHeader className="flex p-6 pb-4">
+                <CardTitle className="flex items-center gap-3 text-xl font-bold text-slate-900">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-[#493793]">
+                        <Building2 className="size-5"/>
+                    </span>
+                    Create a Workspace
                 </CardTitle>
             </CardHeader>
 
-            <div className="px-7"> 
+            <div className="px-6">
                 <DottedSeprator />
             </div>
-            <CardContent className="p-7">
+            <CardContent className="p-6 pt-5">
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)}>
                         <div className="flex flex-col gap-y-4 ">
@@ -74,13 +77,12 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
                             name="name"
                             render={({field})=>(
                                 <FormItem>
-                                    <FormLabel>
-                                        Worksapce Name
-                                    </FormLabel>
+                                    <FormLabel>Workspace Name</FormLabel>
                                     <FormControl>
                                         <Input
                                         {...field}
                                         placeholder="Enter Workspace Name"
+                                        className="border-[#d9d5f2] bg-white/90 focus-visible:ring-[#493793]"
                                         />
                                     </FormControl>
                                     <FormMessage/>
@@ -111,15 +113,15 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
                                                 />
                                             </div>
                                         ):(
-                                            <Avatar className="size-[72px] ">
-                                                <AvatarFallback>
-                                                    <ImageIcon className="size-[36px] text-neutral-400 "/>
+                                            <Avatar className="size-[72px] rounded-2xl bg-violet-100">
+                                                <AvatarFallback className="rounded-2xl bg-violet-100">
+                                                    <ImageIcon className="size-[36px] text-[#686f97]"/>
                                                 </AvatarFallback>
                                             </Avatar>
                                         )}
                                         <div className="flex flex-col ">
-                                            <p className="text-sm">Workspace Icon</p>
-                                            <p className="text-sm   text-neutral-700" >JPG , PNG, SVG or JPEG max 1MB  </p>
+                                            <p className="text-sm font-semibold text-slate-800">Workspace Icon</p>
+                                            <p className="text-sm text-[#686f97]">JPG, PNG, SVG, or JPEG (max 1 MB)</p>
                                             <input
                                             type="file"
                                             className="hidden"
@@ -129,10 +131,10 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
                                             onChange={handleImageChange}
                                             />
 
-                                            <Button className="w-fit mt-2"
+                                            <Button className="mt-2 w-fit rounded-lg border-[#d9d5f2] text-[#493793] hover:bg-violet-50 hover:text-[#493793]"
                                             type="button"
                                             disabled={isPending}
-                                            variant= "tertiary"
+                                            variant="outline"
                                             size="sm"
                                             onClick={()=>inputRef.current?.click()}
                                             >
@@ -155,7 +157,7 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
                             variant="secondary"
                             onClick={onCancle}
                             disabled={isPending}
-                            className={cn(!onCancle && "invisible")}
+                            className={cn("rounded-lg border-[#d9d5f2] bg-white/80 text-slate-600 hover:bg-violet-50", !onCancle && "invisible")}
                             >
                                 Cancel
                             </Button>
@@ -163,7 +165,7 @@ export const CreateWorkspaceForm = ({onCancle}:CreateWorkspacesFormProps)=>{
                             type="submit"
                             size="lg"
                             disabled={isPending}
-                            
+                            className="rounded-lg bg-[#493793] text-white hover:bg-[#493793]/90"
                             >
                                 Create Workspace
                             </Button>
